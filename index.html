@@ -3,210 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Centro Espírita Alvorecer - Luz e Caridade</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --primary-glow: #10b981;
-            --secondary-glow: #34d399;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --card-bg: rgba(30, 41, 59, 0.6);
-            --card-border: rgba(255, 255, 255, 0.1);
+    <title>Centro Espírita Alvorecer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Satoshi', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#f9f9f8', // Warm off-white
+                            text: '#121212', // Off-black
+                            emerald: '#059669', // Emerald accent
+                        }
+                    }
+                }
+            }
         }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100vh;
-            overflow-x: hidden;
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.15), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(52, 211, 153, 0.15), transparent 25%);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 8rem 0 4rem;
-            text-align: center;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            background: rgba(16, 185, 129, 0.1);
-            color: var(--primary-glow);
-            border: 1px solid rgba(16, 185, 129, 0.2);
-            border-radius: 9999px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            margin-bottom: 2rem;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            animation: fadeInDown 0.8s ease-out;
-        }
-
-        h1 {
-            font-size: clamp(3rem, 5vw, 5rem);
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #fff 0%, #d1fae5 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: fadeInUp 0.8s ease-out 0.2s backwards;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 3rem;
-            animation: fadeInUp 0.8s ease-out 0.4s backwards;
-        }
-
-        /* Glassmorphism Cards */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            padding: 2rem 0;
-        }
-
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--card-border);
-            border-radius: 24px;
-            padding: 2.5rem;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            animation: fadeInUp 0.8s ease-out 0.6s backwards;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(16, 185, 129, 0.3);
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 
-                        0 0 20px rgba(16, 185, 129, 0.1);
-        }
-
-        .icon-wrapper {
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.2));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-            color: var(--primary-glow);
-        }
-
-        h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: #fff;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .contact-info {
-            margin-top: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            color: var(--text-main);
-        }
-        
-        .contact-item svg {
-            color: var(--secondary-glow);
-        }
-
-        footer {
-            text-align: center;
-            padding: 4rem 0 2rem;
-            color: var(--text-muted);
-            font-size: 0.875rem;
-            border-top: 1px solid var(--card-border);
-            margin-top: 4rem;
-        }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+    </script>
+    <!-- Fontshare -->
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
 </head>
-<body>
-    <div class="container">
-        <header class="hero">
-            <div class="badge">Centro Espírita</div>
-            <h1>Centro Espírita Alvorecer</h1>
-            <p>Trabalhando na caridade e no estudo para trazer luz e consolo aos corações.</p>
-        </header>
+<body class="bg-brand-bg text-brand-text font-sans antialiased min-h-screen">
 
-        <main class="grid">
-            <div class="card">
-                <div class="icon-wrapper">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </div>
-                <h3>Atividades e Palestras</h3>
-                <p>Nossa casa oferece palestras públicas, passes, grupos de estudo e assistência social. Tudo feito com amor e dedicação ao próximo.</p>
+    <div class="relative w-full max-w-7xl mx-auto px-6 py-20 md:py-32 flex flex-col items-center">
+        
+        <!-- Typography Hero -->
+        <div class="text-center max-w-4xl mb-16 relative z-10">
+            <h1 class="text-5xl md:text-8xl font-black tracking-tighter mb-8 text-balance">
+                Luz, consolo e <span class="text-brand-emerald">caridade.</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-gray-600 font-medium max-w-2xl mx-auto leading-relaxed">
+                Nossa casa oferece palestras públicas, passes, grupos de estudo e assistência social. Tudo feito com amor ao próximo.
+            </p>
+        </div>
+
+        <!-- Overlapping Image/Card Section -->
+        <div class="w-full relative">
+            <div class="w-full h-96 md:h-[500px] bg-gray-200 rounded-lg overflow-hidden">
+                <img src="https://picsum.photos/seed/alvorecer/1400/800" alt="Alvorecer" class="w-full h-full object-cover filter brightness-90 contrast-125" />
             </div>
+            
+            <!-- Floating Contact Card -->
+            <div class="md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2 md:translate-y-1/2 mt-8 md:mt-0 bg-white p-8 md:p-12 shadow-xl shadow-brand-text/5 w-full md:w-11/12 lg:w-3/4 max-w-4xl border border-gray-100 flex flex-col md:flex-row gap-12 justify-between items-start md:items-center">
+                
+                <div class="flex-1">
+                    <h3 class="text-2xl font-bold mb-2">Visite-nos</h3>
+                    <p class="text-gray-500">Rua Carlos Gugelmo Junior, 491</p>
+                </div>
+                
+                <div class="flex-1 border-l-0 md:border-l border-gray-200 pt-6 md:pt-0 pl-0 md:pl-12">
+                    <h3 class="text-2xl font-bold mb-2">Contato</h3>
+                    <p class="text-gray-500 mb-1">+55 19 3039 2977</p>
+                    <p class="text-brand-emerald font-medium">cealvorecer@gmail.com</p>
+                </div>
 
-            <div class="card">
-                <div class="icon-wrapper">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                </div>
-                <h3>Onde Estamos</h3>
-                <p>Nossas portas estão abertas. Saiba como chegar e nossos canais de contato:</p>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        Rua Carlos Gugelmo Junior, 491
-                    </div>
-                    <div class="contact-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                        +55 19 3039 2977
-                    </div>
-                    <div class="contact-item">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        cealvorecer@gmail.com
-                    </div>
-                </div>
             </div>
-        </main>
+        </div>
 
-        <footer>
-            <p>Prévia conceitual desenvolvida por Lucas Murbach de Oiveira (19971318109).</p>
-            <p style="opacity: 0.5; margin-top: 0.5rem;">Não é um site oficial.</p>
+        <footer class="mt-40 md:mt-48 text-center text-gray-400 text-sm">
+            Prévia conceitual desenvolvida por Lucas Murbach de Oiveira (19971318109). Não é oficial.
         </footer>
     </div>
+
 </body>
 </html>
